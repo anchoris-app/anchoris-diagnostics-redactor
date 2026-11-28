@@ -24,6 +24,9 @@ test("handles labeled text and bearer or JWT-like tokens", () => {
   assert.equal(redactLog("debug Bearer abc.demo"), "debug Bearer [redacted]");
   assert.equal(redactLog("log eyJabc123.demo.signature"), "log [redacted]");
 });
+test("a home directory before a credential label cannot hide the label from the scrubber", () => {
+  assert.equal(redactLog("path=/Users/Example Person token=fixture/private"), "path=~ token=[redacted]");
+});
 test("stdin emits only the reviewed output", () => {
   const result=spawnSync(process.execPath, ["cli.mjs", "-"], {input:sample,encoding:"utf8",cwd:new URL("..",import.meta.url)});
   assert.equal(result.status,0); assert.equal(result.stdout,expected); assert.equal(result.stderr,"");

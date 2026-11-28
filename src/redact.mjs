@@ -5,10 +5,11 @@ const sensitiveKey = new RegExp("^(?:" + fieldNames + ")$", "i");
 const labeledValue = new RegExp("(\\b(?:" + fieldNames + ")\\b[\"']?\\s*[:=]\\s*).*", "i");
 const bearer = /\bBearer[ \t]+[^\s,;"']+/gi;
 const jwt = /\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g;
-const standardHome = /(?:\/(?:Users|home)\/|[a-z]:[\\/]Users[\\/])[^/\\\r\n]+?(?=[\\/]|$)/gi;
+const standardHome = /(?:\/(?:Users|home)\/|[a-z]:[\\/]Users[\\/])[^/\\\r\n]*?[^\s/\\](?=[\\/]|\s*$)/gi;
 
 function scrubString(text, home) {
-  let result = text;
+  const field = labeledValue.exec(text);
+  let result = field ? text.slice(0, field.index) : text;
   if (home) {
     const escaped = home.replace(/[\\/]+$/, "").replace(/[.*+?^$()|[\]\\]/g, "\\$&");
     if (escaped) {
@@ -16,11 +17,11 @@ function scrubString(text, home) {
       result = result.replace(prefix, "~");
     }
   }
-  return result
+  const scrubbed = result
     .replace(standardHome, "~")
-    .replace(labeledValue, "$1" + marker)
     .replace(bearer, "Bearer " + marker)
     .replace(jwt, marker);
+  return field ? scrubbed + field[1] + marker : scrubbed;
 }
 
 function scrubJson(value, home) {
