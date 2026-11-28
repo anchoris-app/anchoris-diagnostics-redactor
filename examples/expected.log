@@ -1,0 +1,5 @@
+version: 0.1.8
+workspace: ~/Research/field-notes.md
+Authorization: [redacted]
+{"event":"sync","details":{"api_key":"[redacted]","attempt":2}}
+description: Example project name remains visible.

@@ -1,0 +1,14 @@
+{
+  "name": "anchoris-diagnostics-redactor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Review a local copy of a diagnostic log with common credentials and home paths masked.",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
