@@ -35,6 +35,10 @@ Use a tiny invented input, show the expected output and explain what detail shou
 
 Source available under [PolyForm Noncommercial 1.0.0](LICENSE.md). Commercial reuse outside its permitted purposes requires separate written permission. Contact [sayhi@anchoris.app](mailto:sayhi@anchoris.app).
 
+## Versions and releases
+
+The standalone public source release is **v0.1.0**. See [Release v0.1.0](https://github.com/anchoris-app/anchoris-diagnostics-redactor/releases/tag/v0.1.0) and [CHANGELOG.md](CHANGELOG.md). This version is independent of the Anchoris desktop app.
+
 ## Verify, report and build
 
 [Privacy and security](https://anchoris.app/security) · [Developer Preview](https://anchoris.app/developers) · [Private security reports](SECURITY.md) · [Trademark guidance](TRADEMARKS.md). The repository license remains unchanged.
