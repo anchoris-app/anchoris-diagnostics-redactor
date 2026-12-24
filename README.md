@@ -34,3 +34,7 @@ Use a tiny invented input, show the expected output and explain what detail shou
 ## License
 
 Source available under [PolyForm Noncommercial 1.0.0](LICENSE.md). Commercial reuse outside its permitted purposes requires separate written permission. Contact [sayhi@anchoris.app](mailto:sayhi@anchoris.app).
+
+## Verify, report and build
+
+[Privacy and security](https://anchoris.app/security) · [Developer Preview](https://anchoris.app/developers) · [Private security reports](SECURITY.md) · [Trademark guidance](TRADEMARKS.md). The repository license remains unchanged.
